@@ -1,0 +1,7 @@
+PII Policy Test File 2
+Candidate Intake Record
+Name: Alicia Gomez
+Date of Birth: 11-03-1988
+SSN on file: 987-65-4321
+Contact: alicia.gomez@acme-hrdemo.com
+Emergency Phone: 415.555.8812

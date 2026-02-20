@@ -1,0 +1,25 @@
+Payroll Exception Report
+Batch: PAY-EX-2026-02B
+Prepared On: 2026-02-11
+
+Record 1
+Employee: Ava Thompson
+Employee ID: EMP-10991
+Work Email: ava.thompson@acme-hrdemo.com
+Phone: (628) 555-4407
+Adjustment: Missed overtime premium for two shifts
+Gross Adjustment: 412.75
+Bank Account Last4: 8831
+
+Record 2
+Employee: Noah Kim
+Employee ID: EMP-10774
+Work Email: noah.kim@acme-hrdemo.com
+Phone: 408.555.1146
+Adjustment: Incorrect holiday differential code
+Gross Adjustment: 289.00
+Bank Account Last4: 1190
+
+Reviewer:
+Payroll Specialist: Lauren Brooks
+Reviewer Email: lauren.brooks@acme-hrdemo.com

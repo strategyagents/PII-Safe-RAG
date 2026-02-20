@@ -1,0 +1,24 @@
+Employee Case Note
+Case ID: HR-2026-0174
+Date Opened: 2026-02-10
+
+Employee: Maya Johnson
+Employee ID: EMP-10428
+Department: Customer Success
+Manager: Victor Lee
+Employee Email: maya.johnson@acme-hrdemo.com
+Employee Phone: (415) 555-2184
+
+Summary:
+Employee reported repeated after-hours escalation calls without compensatory time logging. Employee states this has occurred since January 2026 and is impacting work-life balance.
+
+Manager Notes:
+Manager acknowledged escalation volume increased after account migration period. Team staffing plan did not account for coverage gaps on weekends.
+
+Requested Actions:
+1. Review on-call logs for January 1, 2026 through February 9, 2026.
+2. Confirm overtime eligibility.
+3. Schedule follow-up with employee and manager by February 17, 2026.
+
+Preferred Contact Method:
+Email first, then phone if urgent.

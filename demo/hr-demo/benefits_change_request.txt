@@ -1,0 +1,29 @@
+Benefits Change Request
+Request ID: BEN-2026-0092
+Submission Date: 2026-02-08
+
+Employee: Daniel Perez
+Employee ID: EMP-11203
+Employee Email: daniel.perez@acme-hrdemo.com
+Employee Phone: 650-555-9032
+Home Address: 2847 Maple Ridge Ave, Oakland, CA 94612
+
+Requested Changes:
+- Add dependent to medical plan
+- Update emergency contact
+
+Dependent Information:
+Dependent Name: Sofia Perez
+Dependent DOB: 2018-06-12
+Relationship: Child
+
+Emergency Contact:
+Name: Elena Perez
+Phone: +1 (510) 555-7719
+Relationship: Spouse
+
+Effective Date Requested:
+2026-03-01
+
+Notes:
+Employee requested confirmation email once carrier enrollment is complete.

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+.env
+PROJECT_CONTEXT.md
+# Local runtime artifacts
+data/*.db
+data/*.sqlite
+data/*.json
+
+# macOS
+.DS_Store

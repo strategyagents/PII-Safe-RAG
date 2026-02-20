@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PII-Safe RAG</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">Gemini File Search</div>
+      <h1>PII-safe retrieval across multiple vaults.</h1>
+      <p class="lede">Create vaults, upload documents, and query with role-based rehydration controls.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-grid">
+      <section class="card">
+        <div class="card-header" onclick="toggleSection('vaults')">
+          <h2>
+            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Vaults
+          </h2>
+          <span class="collapse-toggle" id="vaults-toggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="card-body" id="vaults-body">
+          <div class="row">
+            <div class="form-group">
+              <label for="new-vault">Create Vault</label>
+              <input id="new-vault" placeholder="e.g., customer-support" />
+              <button class="btn" id="create-vault" type="button">Create</button>
+            </div>
+            <div>
+              <div class="collection-header">Available Vaults</div>
+              <div id="vault-list" class="stack"></div>
+            </div>
+          </div>
+          <div id="vaults-status" class="status"></div>
+          <div id="documents-section" style="margin-top: 1.2rem; display: none;">
+            <div class="collection-header" id="documents-header">Documents</div>
+            <div id="documents-list" class="stack"></div>
+            <div id="documents-status" class="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header" onclick="toggleSection('upload')">
+          <h2>
+            <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            Upload Documents
+          </h2>
+          <span class="collapse-toggle" id="upload-toggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="card-body" id="upload-body">
+          <form id="upload-form">
+            <label for="upload-vault">Target Vault</label>
+            <select id="upload-vault" required></select>
+            <label for="file-input">Select Text Files</label>
+            <input id="file-input" type="file" multiple required />
+            <button class="btn" type="submit">Upload & Index</button>
+          </form>
+          <div id="upload-status" class="status"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card full-width">
+      <div class="card-header" style="cursor: default; border: none;">
+        <h2>
+          <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Ask a Question
+        </h2>
+      </div>
+      <div class="card-body">
+        <form id="ask-form">
+          <label for="ask-vault">Vault</label>
+          <select id="ask-vault" required></select>
+
+          <label for="ask-role">Role</label>
+          <select id="ask-role">
+            <option value="public">public</option>
+            <option value="internal_user">internal_user</option>
+            <option value="privacy_officer">privacy_officer</option>
+          </select>
+
+          <label for="question">Question</label>
+          <div class="input-wrapper">
+            <textarea id="question" placeholder="Ask about the uploaded docs..." required></textarea>
+            <button type="button" class="clear-button" id="clear-question" title="Clear question">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <button class="btn" type="submit">Ask Gemini</button>
+        </form>
+        <div id="ask-status" class="status"></div>
+        <div class="answer-container">
+          <div id="answer"></div>
+          <button type="button" class="copy-button" id="copy-answer" title="Copy answer" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <div id="refs-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <a href="https://www.strategyagents.com" target="_blank" rel="noopener noreferrer">
+        <img id="brand-logo" src="https://s3.us-east-1.amazonaws.com/strategyagents.com/img/arrow/SA_logo+color.png" alt="StrategyAgents logo">
+      </a>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

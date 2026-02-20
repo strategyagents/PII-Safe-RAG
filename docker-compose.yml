@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.0-flash}"
+      GEMINI_FILE_SEARCH_STORE_NAME: "${GEMINI_FILE_SEARCH_STORE_NAME:-}"
+      GEMINI_FILE_SEARCH_STORE_DISPLAY_NAME: "${GEMINI_FILE_SEARCH_STORE_DISPLAY_NAME:-pii-rag-store}"
+      GEMINI_STORE_STATE_PATH: "${GEMINI_STORE_STATE_PATH:-/data/gemini_file_search_stores.json}"
+      DEFAULT_VAULT_ID: "${DEFAULT_VAULT_ID:-default}"
+      VAULT_DB_URL: "sqlite:////data/vault.db"
+      PII_TOKEN_KEY: "${PII_TOKEN_KEY:-change-me}"
+      AUTH_ALLOW_REHYDRATE: "${AUTH_ALLOW_REHYDRATE:-false}"
+      CHUNK_SIZE: "${CHUNK_SIZE:-800}"
+      CHUNK_OVERLAP: "${CHUNK_OVERLAP:-120}"
+    volumes:
+      - ./data:/data

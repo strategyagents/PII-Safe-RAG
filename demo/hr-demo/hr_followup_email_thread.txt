@@ -1,0 +1,31 @@
+HR Follow-Up Email Thread
+Thread ID: MAIL-2026-0216
+
+From: priya.shah@acme-hrdemo.com
+To: maya.johnson@acme-hrdemo.com
+CC: victor.lee@acme-hrdemo.com
+Subject: Follow-up on on-call workload concern
+Sent: 2026-02-12 09:14
+
+Hi Maya,
+Thanks for raising your concern. I would like to schedule a 30-minute review call this week.
+Please confirm if Thursday at 2:30 PM works for you.
+You can also reach me directly at (415) 555-6620.
+
+Best,
+Priya Shah
+HR Business Partner
+
+---
+
+From: maya.johnson@acme-hrdemo.com
+To: priya.shah@acme-hrdemo.com
+Subject: Re: Follow-up on on-call workload concern
+Sent: 2026-02-12 10:02
+
+Hi Priya,
+Thursday at 2:30 PM works for me.
+If anything changes, text me at 415-555-2184.
+
+Thank you,
+Maya
